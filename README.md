@@ -5,12 +5,26 @@ and a separate replies panel.
 
 ## Install
 
-1. Clone this repository.
+Download the extension ZIP from [GitHub Releases](https://github.com/stym06/instax/releases/latest)
+and unzip it, or clone this repository. This is a manual installation; the
+Chrome Web Store listing is not yet published.
+
+1. Unzip the downloaded extension, or clone this repository.
 2. Open `chrome://extensions` and enable Developer mode.
 3. Choose **Load unpacked** and select this folder.
 4. Open or refresh X, then click **Reels** at the bottom of the page.
 
 After updating the extension, reload it on the Extensions page and refresh X.
+
+## Screenshots
+
+### Focused reading
+
+![Instax focused reading on X](docs/screenshots/focused-reading.jpg)
+
+### Replies beside the selected post
+
+![Instax replies panel on X](docs/screenshots/replies-panel.jpg)
 
 ## Controls
 
@@ -38,3 +52,10 @@ so changes to X's layout may require updates here.
 
 Run `node --check content.js` for a syntax check. See
 [tests/README.md](tests/README.md) for the browser regression fixture.
+
+Build a runtime-only extension ZIP with `python3 scripts/package.py`. Recreate
+the original icons and promotional tile with
+`uv run scripts/render-assets.py` (Pillow is used only for rendering these assets).
+
+See [store/PUBLISH.md](store/PUBLISH.md) for the Web Store submission package
+and [PRIVACY.md](PRIVACY.md) for data handling details.
