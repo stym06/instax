@@ -9,6 +9,10 @@ Download the extension ZIP from [GitHub Releases](https://github.com/stym06/inst
 and unzip it, or clone this repository. This is a manual installation; the
 Chrome Web Store listing is not yet published.
 
+Version **1.0.4 was submitted for Chrome Web Store review on December 21, 2026**.
+It is set to publish automatically after approval. See
+[submission details](store/SUBMISSION.md).
+
 1. Unzip the downloaded extension, or clone this repository.
 2. Open `chrome://extensions` and enable Developer mode.
 3. Choose **Load unpacked** and select this folder.

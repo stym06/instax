@@ -1,5 +1,9 @@
 # Publish Instax
 
+Version 1.0.4 is submitted and pending review. The existing item ID is
+`hcekiiloalabecnnpikgobiclhjaniha`; update that item for future versions rather
+than creating another listing. See [SUBMISSION.md](SUBMISSION.md).
+
 The ZIP is a Manifest V3 Chrome extension. The GitHub release provides a
 download for manual installation; it is not a Chrome Web Store listing.
 

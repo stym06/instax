@@ -8,6 +8,11 @@ Instax • X in focus
 
 One post at a time. Navigate X with arrow keys and keep your favorite shortcuts.
 
+## Category and language
+
+- Category: Functionality & UI.
+- Language: English.
+
 ## Description
 
 Read X with a little more focus.
@@ -37,7 +42,9 @@ Provide focused reading and keyboard navigation for posts and replies on X.
 
 The content script runs only on x.com and www.x.com to restyle the existing
 timeline, identify the selected post, display its conversation, and connect
-user-triggered shortcuts to X's own controls. No other sites are accessed.
+user-triggered shortcuts to X's own controls. All page processing happens
+locally. No other sites are accessed, and no page content or user data is sent
+to the developer or external servers.
 
 ## Data handling
 
