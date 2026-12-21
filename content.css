@@ -1,0 +1,126 @@
+#instax-tools, #instax-header, #instax-replies-toggle, #instax-thread-heading, #instax-thread-status {
+  position:fixed;
+  z-index:2147483646;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  color:#f2f3f5;
+}
+#instax-tools {
+  bottom:22px; left:50%; transform:translateX(-50%);
+  display:flex; align-items:center; gap:10px;
+  padding:9px; border:0; background:transparent; box-shadow:none;
+  color:#adb3bc; font-size:12px; line-height:1.5; white-space:nowrap;
+}
+#instax-tools button, #instax-replies-toggle {
+  border:1px solid #41464f; background:#252930; color:#fff;
+  border-radius:12px; padding:9px 16px; font-size:14px; font-weight:600;
+  cursor:pointer;
+}
+#instax-tools button:hover, #instax-replies-toggle:hover { background:#3b424d; }
+#instax-replies-toggle:disabled { cursor:wait; }
+#instax-thread-preview { pointer-events:none !important; }
+#instax-tools button:focus-visible, #instax-replies-toggle:focus-visible, #instax-header a:focus-visible {
+  outline:2px solid #b7c9ff; outline-offset:3px;
+}
+#instax-tools [hidden], #instax-thread-status[hidden] { display:none !important; }
+#instax-tools span { padding:0 12px; }
+#instax-header { top:24px; left:28px; display:none; align-items:center; gap:24px; font-size:18px; font-weight:600; }
+#instax-header a { color:inherit; text-decoration:none; display:flex; align-items:center; }
+#instax-header a:last-child { border-bottom:2px solid #f2f3f5; padding:6px 0; }
+#instax-replies-toggle { display:none; top:50%; right:max(24px,calc((100vw - 900px) / 2)); width:44px; height:44px; padding:0; font-size:24px; }
+#instax-thread-heading { display:none; top:26px; right:32px; width:calc(44vw - 48px); font-size:18px; font-weight:600; }
+#instax-thread-status { display:none; top:100px; right:52px; width:calc(44vw - 88px); font-size:16px; color:#adb3bc; }
+#instax-thread-status.instax-loading::before {
+  content:""; display:block; width:28px; height:28px; margin-inline:auto;
+  box-sizing:border-box; border:3px solid rgb(239 243 244 / 20%);
+  border-top-color:#eff3f4; border-radius:50%;
+  animation:instax-spin .75s linear infinite;
+}
+@keyframes instax-spin { to { transform:rotate(360deg); } }
+@media(prefers-reduced-motion:reduce) {
+  #instax-thread-status.instax-loading::before { animation:none; }
+}
+.instax-on { scrollbar-width:none !important; }
+.instax-on body { background:#0d0f12 !important; }
+.instax-on::after { content:""; position:fixed; inset:0; background:#0d0f12; z-index:2147482000; pointer-events:none; }
+.instax-on body * { visibility:hidden !important; }
+.instax-on :is(.instax-active, .instax-active *, #instax-tools, #instax-tools *, #instax-header, #instax-header *, #instax-replies-toggle, .instax-overlay, .instax-overlay *) { visibility:visible !important; }
+.instax-on #instax-header { display:flex; }
+.instax-on #instax-replies-toggle { display:block; }
+/* Neutralize containing blocks created by virtual timeline rows. */
+.instax-on body :has(.instax-active) {
+  transform:none !important; translate:none !important; scale:none !important; rotate:none !important;
+  filter:none !important; perspective:none !important; contain:none !important;
+  content-visibility:visible !important; isolation:auto !important; will-change:auto !important;
+  animation:none !important; transition:none !important;
+}
+.instax-on body :has(.instax-active):not(.instax-thread-list) { overflow:visible !important; }
+.instax-on article.instax-active {
+  position:fixed !important; inset:80px auto 96px 50% !important;
+  transform:translateX(-50%) !important; width:min(760px,calc(100vw - 140px)) !important;
+  height:calc(100dvh - 176px) !important; max-height:calc(100dvh - 176px) !important;
+  min-height:0 !important; overflow:auto !important; overscroll-behavior:contain;
+  display:flex !important; flex-direction:column !important; justify-content:safe center !important;
+  gap:12px !important; padding:36px 32px !important; box-sizing:border-box !important;
+  border:1px solid #30343b !important; border-radius:24px !important;
+  background:#15171b !important; color:#f2f3f5 !important;
+  box-shadow:0 20px 70px #0003 !important; z-index:2147483001 !important;
+  outline:none; scrollbar-width:none !important; color-scheme:dark;
+}
+/* Repost attribution and the body share the card's available height. */
+.instax-on article.instax-active > * { min-height:0 !important; flex-shrink:0 !important; }
+:is(.instax-active, .instax-reply) :is([data-testid="tweetText"], [lang]) {
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif !important;
+  font-size:clamp(23px,2.3vw,30px) !important; line-height:1.48 !important;
+  letter-spacing:-.025em !important; color:#f2f3f5 !important; -webkit-font-smoothing:antialiased;
+}
+:is(.instax-active, .instax-reply) article [lang] { font-size:19px !important; }
+:is(.instax-active, .instax-reply) video { max-height:42dvh !important; object-fit:contain !important; }
+:is(.instax-active, .instax-reply) [id$="-attachments"] { flex-shrink:0; }
+:is(.instax-active, .instax-reply) [id$="-attachments"] > div { max-height:46dvh !important; margin-inline:auto; }
+:is(.instax-active, .instax-reply) [data-testid="tweetPhoto"] img { object-fit:contain !important; max-height:42dvh !important; }
+:is(.instax-active, .instax-reply) a { color:#c5d5ff; }
+:is(.instax-active, .instax-reply) :is([class*="text-secondary"], [class*="text-tertiary"]) { color:#a3aab5 !important; }
+:is(.instax-active, .instax-reply) [class*="text-primary"] { color:#f2f3f5 !important; }
+.instax-on article.instax-active [data-post-avatar] { visibility:hidden !important; }
+.instax-on .instax-overlay, .instax-on :has(> .instax-overlay) { z-index:2147483647 !important; }
+.instax-on .instax-overlay { color-scheme:dark; }
+.instax-thread-open #instax-thread-heading, .instax-thread-open #instax-thread-status { display:block; visibility:visible !important; }
+.instax-thread-open article.instax-active { left:28px !important; transform:none !important; width:calc(56vw - 76px) !important; justify-content:flex-start !important; }
+.instax-on article.instax-active, .instax-thread-open .instax-thread-list {
+  animation:none !important; transition:none !important; scroll-behavior:auto !important;
+}
+.instax-thread-open .instax-thread-list [class*="animate-"] { animation:none !important; }
+.instax-thread-open #instax-replies-toggle { right:calc(44vw - 4px); }
+.instax-thread-open .instax-thread-list {
+  position:fixed !important; top:80px !important; right:28px !important; bottom:96px !important;
+  left:auto !important; width:calc(44vw - 48px) !important; height:auto !important;
+  max-width:none !important; overflow:auto !important; overscroll-behavior:contain;
+  scrollbar-width:none !important; z-index:2147483000 !important;
+  padding:0 !important; margin:0 !important; list-style:none !important;
+}
+.instax-thread-open .instax-thread-list, .instax-thread-open .instax-thread-list * { visibility:visible !important; }
+/* Virtual rows retain offsets for the full post. Flow replies from the panel's top. */
+.instax-thread-open .instax-thread-list > li {
+  position:relative !important; inset:auto !important;
+  transform:none !important; translate:none !important; transition:none !important;
+}
+.instax-thread-open .instax-origin-row { height:0 !important; min-height:0 !important; padding:0 !important; margin:0 !important; }
+.instax-thread-open .instax-origin-row > :has(.instax-active) { min-height:0 !important; padding:0 !important; margin:0 !important; border:0 !important; }
+.instax-thread-open .instax-reply {
+  box-sizing:border-box; padding:28px 24px !important; margin:0 0 16px !important;
+  border:1px solid #30343b !important; border-radius:24px !important;
+  background:#15171b !important; color:#f2f3f5 !important;
+}
+.instax-on::-webkit-scrollbar, .instax-on *::-webkit-scrollbar { display:none !important; }
+@media(max-width:1050px) { #instax-tools span { display:none; } }
+@media(max-width:760px) {
+  #instax-header { top:16px; left:20px; }
+  .instax-on article.instax-active { width:calc(100vw - 80px) !important; left:16px !important; transform:none !important; padding:24px 18px !important; }
+  #instax-replies-toggle { right:10px; }
+  .instax-thread-open article.instax-active { visibility:hidden !important; pointer-events:none; }
+  .instax-thread-open article.instax-active * { visibility:hidden !important; }
+  .instax-thread-open .instax-thread-list { right:64px !important; width:calc(100vw - 80px) !important; }
+  .instax-thread-open #instax-replies-toggle { right:10px; }
+  #instax-thread-heading { right:64px; width:auto; }
+  #instax-thread-status { left:32px; right:80px; width:auto; }
+}

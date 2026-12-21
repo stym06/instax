@@ -1,0 +1,156 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Instax reply regressions</title>
+<link rel="stylesheet" href="/content.css">
+<style>
+  article { min-height:160px; padding:20px; }
+  .embedded-tweet, [data-testid="quoteTweet"], div[role="link"] { border:1px solid gray; padding:16px; }
+</style>
+<main></main>
+<pre id="results">Running reply regressions…</pre>
+<script>
+  history.replaceState(null, '', '/home');
+  let scenario;
+  let navigation = 0;
+  const main = document.querySelector('main');
+  const ownPath = '/original/status/123';
+  function quote() {
+    const link = '<a href="/quoted/status/456">Quoted post</a>';
+    if (scenario.kind === 'nested') return `<article>${link}</article>`;
+    if (scenario.kind === 'legacy') return `<div data-testid="quoteTweet">${link}</div>`;
+    if (scenario.kind === 'role') return `<div role="link">${link}</div>`;
+    return `<div class="embedded-tweet">${link}</div>`;
+  }
+  function render(detail, withReplies = true) {
+    const timestamp = `<a href="${ownPath}${detail && scenario.edited ? '/history' : ''}">Original timestamp</a>`;
+    main.innerHTML = `<ul style="height:4000px;position:relative">
+      <li style="position:absolute;top:0;transform:translateY(0px);width:100%"><div>
+        <article data-own-post><p lang="en">Original post</p>${detail ? quote() + timestamp : timestamp + quote()}</article>
+      </div></li>
+      ${withReplies ? `<li style="position:absolute;top:0;transform:translateY(1600px);width:100%"><div>
+        <article data-reply><a href="/reply/status/789">First reply</a><p lang="en">Reply content</p></article>
+        <article data-reply><a href="/original/status/790">Followup</a><p lang="en">Conversation followup</p></article>
+        <button>Show more replies</button>
+      </div></li>` : ''}
+    </ul>`;
+    main.dataset.stage = detail ? (withReplies ? 'ready' : 'empty') : 'feed';
+  }
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a');
+    if (!link || !main.contains(link)) return;
+    event.preventDefault();
+    const current = ++navigation;
+    const later = (fn, delay) => setTimeout(() => { if (current === navigation) fn(); }, delay);
+    // Match Home: the route updates while old feed rows are still mounted.
+    later(() => {
+      history.pushState(null, '', link.getAttribute('href'));
+      main.dataset.stage = 'feed-retained';
+      main.append(document.createElement('span'));
+      later(() => {
+        const staged = main.querySelector('[data-own-post]').cloneNode(true);
+        staged.classList.remove('instax-active');
+        main.replaceChildren(staged);
+        main.dataset.stage = 'unwrapped';
+        later(() => {
+          render(true, false);
+          later(() => render(true), 80);
+        }, 80);
+      }, 80);
+    }, 80);
+  });
+  addEventListener('popstate', () => {
+    const current = ++navigation;
+    main.dataset.stage = ['ready', 'empty', 'unwrapped'].includes(main.dataset.stage) ? 'returning-detail' : 'returning-feed';
+    main.append(document.createElement('span'));
+    setTimeout(() => { if (current === navigation) render(false); }, 80);
+  });
+  scenario = {kind:'role', edited:false};
+  render(false);
+</script>
+<script src="/content.js"></script>
+<script>
+  const results = document.querySelector('#results');
+  const checks = [];
+  const waitFor = async (predicate, label = 'post and replies') => {
+    const deadline = performance.now() + 2500;
+    while (!predicate()) {
+      if (performance.now() > deadline) throw new Error(`Timed out waiting for ${label}; stage=${main.dataset.stage}; route=${location.pathname}`);
+      await new Promise(resolve => setTimeout(resolve, 20));
+    }
+  };
+  const assert = (condition, message) => { if (!condition) throw new Error(message); };
+  const toggle = document.querySelector('#instax-tools button');
+  const expand = document.querySelector('#instax-replies-toggle');
+  const transitionErrors = [];
+  const trace = [];
+  let sampling = true;
+  function sample() {
+    const state = [location.pathname, main.dataset.stage, document.documentElement.className, expand.disabled, expand.getAttribute('aria-expanded'), !!main.querySelector('.instax-active')].join(' | ');
+    if (trace[trace.length - 1] !== state) trace.push(state);
+    const status = document.querySelector('#instax-thread-status');
+    if (!status.hidden && /unavailable|no replies/i.test(status.textContent)) transitionErrors.push(status.textContent);
+    if (main.dataset.stage === 'feed-retained' && main.querySelector('.instax-thread-list')) transitionErrors.push('Feed rows were displayed as replies');
+    if (main.dataset.stage === 'unwrapped' && expand.getAttribute('aria-expanded') === 'true' && !document.querySelector('#instax-thread-preview')) transitionErrors.push('Original post disappeared during navigation');
+    if (main.dataset.stage === 'returning-detail' && !expand.disabled) transitionErrors.push('Expansion enabled before the Home feed mounted');
+    if (sampling) requestAnimationFrame(sample);
+  }
+  requestAnimationFrame(sample);
+  (async () => {
+    for (const current of [
+      {kind:'embedded', edited:false}, {kind:'role', edited:false},
+      {kind:'legacy', edited:true}, {kind:'nested', edited:true},
+      {kind:'role', edited:true}
+    ]) {
+      scenario = current;
+      render(false);
+      toggle.click();
+      // Closing before pushState must not navigate back out of Home or allow a second push.
+      expand.click();
+      expand.click();
+      assert(location.pathname === '/home', 'Closing a pending navigation left Home');
+      assert(expand.disabled, 'A pending close allowed more navigation');
+      await waitFor(() => location.pathname === '/home' && !expand.disabled && expand.getAttribute('aria-expanded') === 'false', 'pending close');
+      for (let repeat = 0; repeat < 2; repeat++) {
+        expand.click();
+        await waitFor(() => main.querySelector('[data-own-post].instax-active') && main.querySelectorAll('.instax-reply').length === 2, 'expanded replies');
+        assert(location.pathname === ownPath, 'Navigated to the quote or edit history');
+        const list = main.querySelector('.instax-thread-list');
+        const reply = main.querySelector('[data-reply]');
+        assert(Math.abs(list.getBoundingClientRect().top - reply.closest('li').getBoundingClientRect().top) < 2, 'First reply is below the viewport');
+        assert(getComputedStyle(reply).visibility === 'visible', 'Reply is hidden');
+        assert(document.querySelector('#instax-thread-status').hidden, 'Loading status remains after replies load');
+        const selected = main.querySelector('[data-own-post].instax-active');
+        const textTop = selected.firstElementChild.getBoundingClientRect().top;
+        selected.append(document.createElement('p'));
+        assert(selected.firstElementChild.getBoundingClientRect().top === textTop, 'Hydration moved the original post text');
+        assert(['flex-start', 'start', 'flow-start'].includes(getComputedStyle(selected).justifyContent), 'Original post was vertically recentered');
+        assert(getComputedStyle(selected).transitionDuration === '0s', 'Native geometry transitions remain active');
+        assert(!document.querySelector('#instax-thread-preview'), 'Preview remained after the conversation loaded');
+        assert(transitionErrors.length === 0, transitionErrors.join('; '));
+        // Refresh the complete detail tree again, as X does when cached data resolves.
+        main.replaceChildren();
+        await waitFor(() => !document.querySelector('#instax-thread-status').hidden, 'remount loading status');
+        assert(document.querySelector('#instax-thread-preview'), 'Original post disappeared during a later remount');
+        render(true);
+        await waitFor(() => main.querySelector('[data-own-post].instax-active'), 'remounted original');
+        assert(main.querySelectorAll('.instax-reply').length === 2, 'Replies disappear after remount');
+        expand.click();
+        await waitFor(() => location.pathname === '/home' && !expand.disabled && main.dataset.stage === 'feed' && main.querySelector('[data-own-post].instax-active'), 'returned feed');
+        assert(!main.querySelector('.instax-thread-list'), 'Reply layout leaked into the feed');
+        assert(getComputedStyle(main.querySelectorAll('li')[1]).position === 'absolute', 'Virtual row positioning was not restored');
+      }
+      toggle.click();
+      checks.push(`PASS ${current.kind}, edited=${current.edited}: expand, remount, close, reopen`);
+    }
+    sampling = false;
+    results.textContent = checks.join('\n');
+    results.dataset.result = 'pass';
+  })().catch(error => {
+    sampling = false;
+    results.dataset.trace = JSON.stringify(trace);
+    results.dataset.failure = JSON.stringify({stage:main.dataset.stage, mode:document.documentElement.className, cards:[...main.querySelectorAll('.instax-active')].map(el => ({classes:el.className, justify:getComputedStyle(el).justifyContent}))});
+    if (toggle.getAttribute('aria-pressed') === 'true') toggle.click();
+    results.textContent = checks.concat(`FAIL ${JSON.stringify(scenario)}: ${error.message}`).join('\n');
+    results.dataset.result = 'fail';
+  });
+</script>
