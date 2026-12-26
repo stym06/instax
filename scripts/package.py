@@ -9,8 +9,6 @@ ROOT = Path(__file__).resolve().parents[1]
 manifest = json.loads((ROOT / 'manifest.json').read_text())
 assert manifest['manifest_version'] == 3, 'Manifest V3 is required'
 files = {'manifest.json', *manifest['icons'].values()}
-if manifest.get('background', {}).get('service_worker'):
-    files.add(manifest['background']['service_worker'])
 for script in manifest['content_scripts']:
     files.update(script.get('js', []))
     files.update(script.get('css', []))

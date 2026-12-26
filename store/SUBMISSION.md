@@ -4,8 +4,6 @@
 
 - Fixes collapsed photo carousels in focused posts and replies.
 - Moves Reels below Home in X's left sidebar, with an icon for collapsed navigation.
-- Adds a New badge for fresh installs, dismissed permanently after first opening Reels.
-- Uses local extension storage to remember badge dismissal.
 - Package: `dist/instax-1.0.6.zip` (run `python3 scripts/package.py`).
 - Not uploaded or submitted: browser access to the publisher dashboard was blocked.
 - Update the existing item below; do not create a new listing.

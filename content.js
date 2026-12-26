@@ -26,25 +26,7 @@
   reelsIcon.setAttribute('aria-hidden', 'true');
   reelsIcon.innerHTML = '<rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 9h18M8 3l4 6m3-6 4 6" fill="none" stroke="currentColor" stroke-width="2"/><path d="m10 12 6 3-6 3z" fill="currentColor"/>';
   const toggleLabel = document.createElement('span');
-  const newBadge = document.createElement('small');
-  newBadge.id = 'instax-new-badge';
-  newBadge.textContent = 'New';
-  newBadge.hidden = true;
-  newBadge.setAttribute('aria-hidden', 'true');
-  toggle.append(reelsIcon, toggleLabel, newBadge);
-  let openedReels = false;
-  const storage = globalThis.chrome?.storage;
-  function updateBadge(discovered) {
-    newBadge.hidden = openedReels || discovered !== false;
-    toggle.title = newBadge.hidden ? 'Toggle focused reading' : 'New: try focused reading';
-    toggle.setAttribute('aria-label', newBadge.hidden ? toggleLabel.textContent : 'Reels — New');
-  }
-  if (storage?.local) {
-    storage.local.get('reelsDiscovered').then(state => updateBadge(state.reelsDiscovered)).catch(() => {});
-    storage.onChanged.addListener((changes, area) => {
-      if (area === 'local' && changes.reelsDiscovered) updateBadge(changes.reelsDiscovered.newValue);
-    });
-  }
+  toggle.append(reelsIcon, toggleLabel);
   const previous = document.createElement('button');
   previous.textContent = '↑';
   previous.setAttribute('aria-label', 'Previous post');
@@ -260,11 +242,6 @@
     document.documentElement.classList.toggle('instax-on', value);
     toggleLabel.textContent = value ? 'Exit reels' : 'Reels';
     toggle.setAttribute('aria-label', toggleLabel.textContent);
-    if (value) {
-      openedReels = true;
-      updateBadge(true);
-      storage?.local.set({reelsDiscovered: true}).catch(() => {});
-    }
     toggle.setAttribute('aria-pressed', String(value));
     previous.hidden = next.hidden = hint.hidden = !value;
     mountToggle();

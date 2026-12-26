@@ -50,9 +50,7 @@ to the developer or external servers.
 
 Page content is processed locally to implement the reading view. No user data
 is collected, retained, sold, or transmitted by the extension. No remote code
-is used. The storage permission saves only whether Reels has been opened,
-so the first-install New badge stays dismissed. This preference stays locally
-in Chrome and is not sent anywhere.
+is used. There are no additional extension API permissions.
 
 ## Links
 

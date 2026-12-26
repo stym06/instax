@@ -18,7 +18,6 @@ It is set to publish automatically after approval. See
 3. Choose **Load unpacked** and select this folder.
 4. Open or refresh X, then click **Reels** below Home in X's left sidebar.
    In focused reading, **Exit reels** and the post controls appear at the bottom.
-   New installations show a **New** badge until Reels is opened for the first time.
 
 After updating the extension, reload it on the Extensions page and refresh X.
 
@@ -53,8 +52,7 @@ long posts and moves between posts at their boundaries.
 ## Development
 
 There is no build step or package installation. The manifest loads `content.js`
-and `content.css` directly on X. `background.js` initializes the first-install
-badge preference in Chrome's local extension storage. The extension adapts X's existing page elements,
+and `content.css` directly on X. The extension adapts X's existing page elements,
 so changes to X's layout may require updates here.
 
 Run `node --check content.js` for a syntax check. See
