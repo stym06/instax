@@ -1,5 +1,16 @@
 # Chrome Web Store submission
 
+## Prepared update: 1.0.5
+
+- Fixes collapsed photo carousels in focused posts and replies.
+- Moves Reels below Home in X's left sidebar, with an icon for collapsed navigation.
+- Package: `dist/instax-1.0.5.zip` (run `python3 scripts/package.py`).
+- Not uploaded or submitted: browser access to the publisher dashboard was blocked.
+- Update the existing item below; do not create a new listing.
+- Replace the listing's setup text and reviewer instructions using LISTING.md.
+
+## Last confirmed submission: 1.0.4
+
 - Extension: Instax • X in focus.
 - Item ID: `hcekiiloalabecnnpikgobiclhjaniha`.
 - Package version: 1.0.4.

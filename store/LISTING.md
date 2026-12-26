@@ -27,7 +27,7 @@ arrow keys, open a separate replies panel, and keep using X's familiar actions.
 - Play and pause videos with the space bar.
 - Scroll long posts naturally. Press Escape to leave focused reading.
 
-After installing, refresh X and click Reels at the bottom of the page.
+After installing, refresh X and click Reels below Home in X's left sidebar.
 
 Instax runs locally. It has no analytics, account system, or external servers.
 It works with X's existing page and controls. An X account may be required by
@@ -60,7 +60,7 @@ is used. There are no additional extension API permissions.
 
 ## Assets
 
-- ZIP: dist/instax-1.0.4.zip (build with `python3 scripts/package.py`).
+- ZIP: dist/instax-1.0.5.zip (build with `python3 scripts/package.py`).
 - Store icon: icons/icon-128.png.
 - Screenshots: store/screenshots/*.jpg (1280 × 800).
 - Optional promotional tile: store/promo-small.png (440 × 280).
@@ -68,7 +68,7 @@ is used. There are no additional extension API permissions.
 ## Reviewer instructions
 
 1. Install the extension and open https://x.com/home. Sign in to X if required.
-2. Click Reels, then use the up and down arrows to move between posts.
+2. Click Reels below Home in the left sidebar, then use the up and down arrows to move between posts.
 3. Press the right arrow or click the arrow beside the post to open replies.
 4. Press the left arrow to close replies and return to the selected feed post.
 5. Press Escape to exit focused reading. No separate Instax account is required.

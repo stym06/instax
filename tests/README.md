@@ -10,3 +10,7 @@ It also retains Home rows after the route changes, mounts the original without
 a list, delays reply hydration, and closes before the initial navigation commits.
 Every animation frame is checked for false errors, feed rows in the replies
 panel, and a missing preview during the page swap.
+
+Open http://127.0.0.1:8765/tests/media.html to check photo dimensions in focused
+posts, posts beside replies, and replies. It reproduces X's percentage-sized
+carousel with absolutely positioned slides, which collapses with auto margins.

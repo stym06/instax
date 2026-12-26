@@ -18,7 +18,15 @@
   const tools = document.createElement('div');
   tools.id = 'instax-tools';
   const toggle = document.createElement('button');
+  toggle.id = 'instax-toggle';
+  toggle.type = 'button';
   toggle.title = 'Toggle focused reading';
+  const reelsIcon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  reelsIcon.setAttribute('viewBox', '0 0 24 24');
+  reelsIcon.setAttribute('aria-hidden', 'true');
+  reelsIcon.innerHTML = '<rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 9h18M8 3l4 6m3-6 4 6" fill="none" stroke="currentColor" stroke-width="2"/><path d="m10 12 6 3-6 3z" fill="currentColor"/>';
+  const toggleLabel = document.createElement('span');
+  toggle.append(reelsIcon, toggleLabel);
   const previous = document.createElement('button');
   previous.textContent = '↑';
   previous.setAttribute('aria-label', 'Previous post');
@@ -51,6 +59,25 @@
   threadStatus.id = 'instax-thread-status';
   threadStatus.setAttribute('role', 'status');
   document.body.append(tools, header, replies, threadHeading, threadStatus);
+
+  function mountToggle() {
+    // X replaces navigation during hydration and route changes. Reuse the same
+    // button so its state and click handler survive those replacements.
+    const navigation = [...document.querySelectorAll('nav')].find(nav => nav.querySelector('a[href="/home"]'));
+    const target = !enabled && navigation ? navigation : tools;
+    if (toggle.parentElement !== target) {
+      if (target === tools) tools.prepend(toggle);
+      else {
+        const home = navigation.querySelector('a[href="/home"]');
+        let item = home;
+        while (item.parentElement !== navigation) item = item.parentElement;
+        item.after(toggle);
+      }
+    }
+    const inSidebar = target !== tools;
+    toggle.classList.toggle('instax-sidebar-toggle', inSidebar);
+    tools.hidden = !enabled && inSidebar;
+  }
 
   const posts = () => [...document.querySelectorAll('main article')].filter(el => !el.parentElement.closest('article') && permalink(el));
   function permalink(post) {
@@ -213,9 +240,11 @@
     }
     enabled = value;
     document.documentElement.classList.toggle('instax-on', value);
-    toggle.textContent = value ? 'Exit reels' : 'Reels';
+    toggleLabel.textContent = value ? 'Exit reels' : 'Reels';
+    toggle.setAttribute('aria-label', toggleLabel.textContent);
     toggle.setAttribute('aria-pressed', String(value));
     previous.hidden = next.hidden = hint.hidden = !value;
+    mountToggle();
     if (value) {
       const available = posts();
       select(available.find(post => post.getBoundingClientRect().bottom > 100) || available[0]);
@@ -296,6 +325,7 @@
     });
   }
   function sync() {
+    mountToggle();
     if (route !== location.pathname) {
       route = location.pathname;
       if (!(thread && route === thread.path) && !(returning && route === returning.from)) setEnabled(false);

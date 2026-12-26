@@ -16,7 +16,8 @@ It is set to publish automatically after approval. See
 1. Unzip the downloaded extension, or clone this repository.
 2. Open `chrome://extensions` and enable Developer mode.
 3. Choose **Load unpacked** and select this folder.
-4. Open or refresh X, then click **Reels** at the bottom of the page.
+4. Open or refresh X, then click **Reels** below Home in X's left sidebar.
+   In focused reading, **Exit reels** and the post controls appear at the bottom.
 
 After updating the extension, reload it on the Extensions page and refresh X.
 

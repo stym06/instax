@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Instax • X in focus",
   "short_name": "Instax",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "description": "One post at a time. Navigate X with arrow keys and keep your favorite shortcuts.",
   "homepage_url": "https://github.com/stym06/instax",
   "icons": {
