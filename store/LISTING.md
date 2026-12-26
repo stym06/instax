@@ -50,7 +50,9 @@ to the developer or external servers.
 
 Page content is processed locally to implement the reading view. No user data
 is collected, retained, sold, or transmitted by the extension. No remote code
-is used. There are no additional extension API permissions.
+is used. The storage permission saves only whether Reels has been opened,
+so the first-install New badge stays dismissed. This preference stays locally
+in Chrome and is not sent anywhere.
 
 ## Links
 
@@ -60,7 +62,7 @@ is used. There are no additional extension API permissions.
 
 ## Assets
 
-- ZIP: dist/instax-1.0.5.zip (build with `python3 scripts/package.py`).
+- ZIP: dist/instax-1.0.6.zip (build with `python3 scripts/package.py`).
 - Store icon: icons/icon-128.png.
 - Screenshots: store/screenshots/*.jpg (1280 × 800).
 - Optional promotional tile: store/promo-small.png (440 × 280).
